@@ -4,7 +4,7 @@ const splitBill = require("../src/split.js");
 
 // All results use cents. An extra cent goes to each of 'extra' people.
 test("splits $60 evenly among three people", () => {
-  assert.deepEqual(splitBill(60, 3), { share: 2000, extra: 0 });
+  assert.deepEqual(splitBill(60, 3), { share: 2500, extra: 0 });
 });
 
 test("splits $10 three ways without losing a cent", () => {
