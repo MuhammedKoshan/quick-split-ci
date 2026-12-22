@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Split</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#eff2e9;color:#123f36;font:17px system-ui;padding:20px}
+main{background:white;border-radius:26px;width:min(100%,410px);padding:30px;box-shadow:0 15px 50px #123f3612}
+header{display:flex;align-items:center;gap:12px}
+svg{width:44px;height:44px}
+h1{margin:0;letter-spacing:-1.6px;font-size:32px}
+label{display:block;font-weight:600;font-size:15px;margin-top:24px}
+input{font:inherit;font-size:23px;color:inherit;width:100%;border:1px solid #b4c8be;border-radius:10px;padding:12px;margin-top:7px;outline-color:#24705f}
+section{background:#123f36;color:white;border-radius:16px;padding:22px;margin-top:26px}
+output{display:block;color:#d6fa83;font-weight:650;font-size:clamp(32px,10vw,48px);letter-spacing:-1px;overflow-wrap:anywhere}
+p{margin:6px 0 0;font-size:15px;line-height:1.5}
+</style>
+<main>
+<header><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#d6fa83"/><path d="M11 22h22" stroke="#123f36" stroke-width="4" stroke-linecap="round"/><g fill="#123f36"><circle cx="22" cy="13" r="3"/><circle cx="22" cy="31" r="3"/></g></svg><h1>Quick Split</h1></header>
+<label>Bill total ($)<input id="bill" type="number" min="0" step="0.01" value="60" required></label>
+<label>People<input id="people" type="number" min="1" value="3" required></label>
+<section aria-live="polite">Per person<output id="price"></output><p id="note"></p></section>
+</main>
+<script src="split.js"></script>
+<script>
+const bill = document.querySelector("#bill");
+const people = document.querySelector("#people");
+const price = document.querySelector("#price");
+const note = document.querySelector("#note");
+function update() {
+  try {
+    if (bill.validity.stepMismatch) throw new Error("Use at most two decimal places.");
+    const {share, extra} = splitBill(bill.valueAsNumber, people.valueAsNumber);
+    price.textContent = "$" + (share / 100).toFixed(2);
+    note.textContent = extra === 0 ? "Everyone pays the same." :
+      extra === 1 ? "One person pays 1¢ more." : extra + " people pay 1¢ more each.";
+  } catch (error) {
+    price.textContent = "—";
+    note.textContent = error.message;
+  }
+}
+document.addEventListener("input", update);
+update();
+</script>
+</html>
